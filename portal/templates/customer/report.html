@@ -9,6 +9,7 @@
 <p>
   <strong>Application ID:</strong> #{{ app_data['id'] }}<br />
   <strong>Customer Name:</strong> {{ app_data['full_name'] }}<br />
+  <strong>Reviewer:</strong> {{ assessment['reviewer_email'] if assessment else 'N/A' }}<br />
   <strong>Approved At:</strong> {{ assessment['approved_at'] if assessment else
   'N/A' }}
 </p>

@@ -36,3 +36,12 @@ Only login, signup, logout and the three dashboard routes exist in the starter. 
 Use the signed-in user ID when saving or reading customer applications. Check ownership before returning any application, report or document. Check the role on every Owner/Reviewer action. Reject edits to locked records, unpaid reviews and incomplete releases even if a user changes the URL or form manually.
 
 Use the five existing tables: users, applications, documents, scoring_rules and assessments. Save rule_snapshot and recommendations as JSON text in the assessment. Keep uploaded files under ignored instance/uploads/, outside static/. Validate PDF content and size; do not rely only on a filename extension.
+
+## Implemented reviewer and document integration (supersedes the earlier planned routes)
+
+- GET /documents/<doc_id>: owning Customer, or Reviewer for paid Submitted/Under review/Released applications. Other users receive 404; anonymous users are redirected to login. Private no-store PDF response.
+- GET /reviewer/applications/<app_id>: read-only display.
+- POST /reviewer/applications/<app_id>/save: validate fields, verify page tokens, calculate server-side ranking and save the draft/rule snapshot. First save changes Submitted to Under review.
+- POST /reviewer/applications/<app_id>/release: verify saved content and its page token, then approve and release atomically.
+
+SQLite BEGIN IMMEDIATE runs before reads in save/release. A SHA-256 fingerprint of the assessment and application state rejects stale page submissions; a rules fingerprint detects settings changes before draft saving. These are concurrency checks, not substitutes for role checks or CSRF. Reasons use deterministic destination-based field names, never rank positions. Final release validates saved scores against the saved rules. No schema migration is required.

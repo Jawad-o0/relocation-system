@@ -71,7 +71,7 @@
 {% if documents %}
 <ul>
   {% for doc in documents %}
-  <li>{{ doc['original_name'] }}</li>
+  <li><a href="{{ url_for('documents.view_document', doc_id=doc['id']) }}" target="_blank" rel="noopener">{{ doc['original_name'] }}</a></li>
   {% endfor %}
 </ul>
 {% else %}

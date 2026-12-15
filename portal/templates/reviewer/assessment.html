@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Assessment #{{ application['id'] }}</h1>
+<p><a href="{{ url_for('reviewer.dashboard') }}">Back to review queue</a></p>
+<p>{{ application['full_name'] }} — {{ application['status'] }}</p>
+<dl><dt>Education</dt><dd>{{ application['education'] }}</dd><dt>Experience (years)</dt><dd>{{ application['experience_years'] }}</dd><dt>Language level</dt><dd>{{ application['language_level'] }}</dd></dl>
+<h2>Supporting evidence</h2>
+<ul>{% for document in documents %}<li><a href="{{ url_for('documents.view_document', doc_id=document['id']) }}" target="_blank" rel="noopener">{{ document['original_name'] }}</a></li>{% else %}<li>No evidence uploaded.</li>{% endfor %}</ul>
+<p>Classroom demonstration — not an eligibility decision.</p>
+<form method="post" action="{{ url_for('reviewer.save_draft', app_id=application['id']) }}">
+<input type="hidden" name="csrf" value="{{ session['csrf'] }}">
+<input type="hidden" name="draft_token" value="{{ draft_token }}">
+<input type="hidden" name="rules_token" value="{{ rules_token }}">
+<fieldset {% if locked %}disabled{% endif %}><legend>Assessment</legend>
+{% for criterion in criteria %}<label for="{{ criterion }}_rating">{{ criterion|capitalize }} rating (0–5)</label>
+<input id="{{ criterion }}_rating" name="{{ criterion }}_rating" type="number" min="0" max="5" step="1" required value="{{ assessment[criterion ~ '_rating'] if assessment else '' }}">{% endfor %}
+<label for="validation_notes">Evidence checks and validation notes</label><textarea id="validation_notes" name="validation_notes" rows="4" maxlength="5000">{{ assessment['validation_notes'] if assessment else '' }}</textarea>
+<label for="research_notes">Research notes (source title, URL, access date and relevant note)</label><textarea id="research_notes" name="research_notes" rows="4" maxlength="5000">{{ assessment['research_notes'] if assessment else '' }}</textarea>
+<h2>Saved recommendations</h2>
+{% for item in ranking %}<h3>{{ loop.index }}. {{ item['destination'] }} — {{ item['score'] }}</h3><p>{{ item['pathway'] }}</p>
+<label for="{{ reason_field(item['destination']) }}">Reason for {{ item['destination'] }}</label><textarea id="{{ reason_field(item['destination']) }}" name="{{ reason_field(item['destination']) }}" rows="2" maxlength="500">{{ item.get('reason', '') }}</textarea>
+{% else %}<p>Save the ratings first to calculate the three recommendations. Then add reasons and save again.</p>{% endfor %}
+{% if not locked %}<p>Saving recalculates the ranking using current Owner settings. Check the results again after changing ratings.</p><button>Save and calculate draft</button>{% endif %}
+</fieldset></form>
+{% if locked %}<p>Approved at: {{ assessment['approved_at'] }}. This report is locked.</p>
+{% elif assessment %}<h2>Release saved report</h2><p>This approves the saved report displayed above. Save any form changes first; release does not save unsaved edits.</p>
+<form method="post" action="{{ url_for('reviewer.release', app_id=application['id']) }}"><input type="hidden" name="csrf" value="{{ session['csrf'] }}"><input type="hidden" name="draft_token" value="{{ draft_token }}"><button>Approve and release saved report</button></form>{% endif %}
+{% endblock %}
