@@ -1,6 +1,63 @@
-{% extends 'base.html' %}{% block content %}
-<h1>Customer dashboard</h1>
-<p>My applications: {{ counts['total'] }}</p><p>Released reports: {{ counts['completed'] or 0 }}</p>
-<p>In process: {{ counts['total'] - (counts['completed'] or 0) }}</p>
-<p>The assessment workflow is being added. There are no sample assessments yet.</p>
-{% endblock %}
+{% extends 'base.html' %} {% block content %}
+<h1>Customer Dashboard</h1>
+
+<p>
+  <strong>My applications:</strong> {{ counts['total'] }} |
+  <strong>Released reports:</strong> {{ counts['completed'] or 0 }} |
+  <strong>In process:</strong> {{ counts['total'] - (counts['completed'] or 0)
+  }}
+</p>
+
+<p>
+  <a href="{{ url_for('customer.new_application') }}"
+    >+ Start New Application</a
+  >
+</p>
+
+{% if applications %}
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Full Name</th>
+      <th>Status</th>
+      <th>Payment</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+    <tr>
+      <td>#{{ app['id'] }}</td>
+      <td>{{ app['full_name'] or '(Untitled Draft)' }}</td>
+      <td>{{ app['status'] }}</td>
+      <td>
+        {{ app['payment_status'] }}{% if app['payment_reference'] %} ({{
+        app['payment_reference'] }}){% endif %}
+      </td>
+      <td>
+        {% if app['status'] == 'Draft' %}
+        <a href="{{ url_for('customer.edit_application', app_id=app['id']) }}"
+          >Continue / Edit</a
+        >
+        {% elif app['status'] == 'Released' %}
+        <a href="{{ url_for('customer.view_report', app_id=app['id']) }}"
+          >View Report</a
+        >
+        |
+        <a href="{{ url_for('customer.edit_application', app_id=app['id']) }}"
+          >View Details</a
+        >
+        {% else %}
+        <a href="{{ url_for('customer.edit_application', app_id=app['id']) }}"
+          >View Details</a
+        >
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You have not created any relocation applications yet.</p>
+{% endif %} {% endblock %}
