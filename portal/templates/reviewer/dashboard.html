@@ -1,6 +1,8 @@
 {% extends 'base.html' %}{% block content %}
 <h1>Reviewer dashboard</h1>
-<p>Submitted applications: {{ counts['total'] }}</p><p>Released assessments: {{ counts['completed'] or 0 }}</p>
-<p>In process: {{ counts['total'] - (counts['completed'] or 0) }}</p>
-<p>The assessment workflow is being added. There are no sample assessments yet.</p>
+<p>Submitted applications: {{ counts['total'] }}. Released assessments: {{ counts['completed'] or 0 }}.</p>
+<h2>Paid applications waiting for review</h2>
+{% if queue %}<table><tr><th>ID</th><th>Customer</th><th>Status</th><th>Action</th></tr>
+{% for application in queue %}<tr><td>{{ application['id'] }}</td><td>{{ application['full_name'] }}</td><td>{{ application['status'] }}</td><td><a href="{{ url_for('reviewer.review', app_id=application['id']) }}">Review</a></td></tr>{% endfor %}</table>
+{% else %}<p>No paid applications are waiting for review.</p>{% endif %}
 {% endblock %}

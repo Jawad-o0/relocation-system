@@ -193,7 +193,7 @@ def view_report(app_id):
     if app_row["status"] != "Released":
         return redirect(url_for("customer.dashboard"))
 
-    assessment = db.execute("SELECT * FROM assessments WHERE application_id=?", (app_id,)).fetchone()
+    assessment = db.execute("SELECT assessments.*, users.email AS reviewer_email FROM assessments JOIN users ON users.id=assessments.reviewer_id WHERE application_id=?", (app_id,)).fetchone()
     recommendations = []
     if assessment and assessment["recommendations"]:
         try:

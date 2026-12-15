@@ -35,3 +35,15 @@ Tested the resolved Owner branch against main's Flask application and SQLite sch
 New integration coverage: dashboard/payment form rendering, CSRF fields and rejection of missing tokens, Customer/Reviewer denial, payment reference/actor/time persistence, duplicate confirmation preserving the original reference, rejection of Draft payment, valid/invalid weight saves, empty configuration rejection and idempotent destination seeding.
 
 The initial integration run exposed a syntax error introduced during conflict cleanup and a minimum-destination check placed too low in the validation helper. Both were corrected; both suites then passed. No full browser or end-to-end assessment test was performed. Customer and Reviewer workflows remain outside this verification. Bashar's 38 acceptance scenarios in docs/test-results.md remain Not Run.
+
+## Reviewer/document integration verification
+
+Executed against the updated jawad-backend working tree, Python 3.12 on macOS, with temporary databases and fictional uploads:
+
+- python -m unittest -v: 19 passed (6.143 seconds).
+- python -m unittest discover -s tests -v: 12 passed (0.006 seconds).
+- Total: 31 passed, no failures.
+
+Eight new integration tests cover the full submission/payment/assessment/release/report journey, document access and response headers, unpaid/wrong-role rejection, stale draft save/release rejection, stale settings, destination-bound reasons, invalid/incomplete assessment and CSRF, multiple applications and cross-customer isolation. The full journey checks report immutability, reviewer attribution and the expected score.
+
+Test file: test_reviewer_workflow.py. Existing foundation/Owner tests also pass. This is automated Flask-client verification, not a manual browser, Windows or concurrent-thread stress test. Bashar's separate manual test plan still needs actual results recorded. Final SRS, research-source review and release sign-off are pending.

@@ -75,3 +75,7 @@ Agree fields → customer submission → Owner payment/settings → reviewer sco
 20 min agreement/setup; 100 min parallel construction; 90 min connecting the flow; 60 min tests/fixes; 90 min documentation/demo/buffer. Drop optional work first, not required features or access checks.
 
 Verification result: 23 automated tests passed on the resolved Owner branch (11 foundation/integration and 12 Owner-rule tests). T-09, T-11 and T-12 are now implemented and tested in PR #1, pending merge. T-10 has a tested `owner seed-scoring` command; run it against each local demo database. T-13 Owner in-process counts now include Submitted and Under review, excluding Draft. End-to-end handoff T-16 still requires customer and reviewer integration.
+
+## Jawad backend update — ready for PR review
+
+Protected PDF access, reviewer draft saving, server scoring, saved-rule snapshot, approval/release, reviewer templates and customer document/report links are implemented on jawad-backend. All 31 automated tests pass; see the latest test-results.md entry. No schema reset is needed. Bashar should review the screens, research notes and manual acceptance cases; Absar should complete the SRS; the team still needs to rehearse the browser demonstration. These changes are not on main until the PR is merged.

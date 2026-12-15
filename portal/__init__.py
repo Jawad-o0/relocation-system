@@ -2,7 +2,7 @@ from pathlib import Path
 import secrets
 import hmac
 from flask import Flask, abort, request, session
-from . import db, auth, customer, owner, reviewer
+from . import db, auth, customer, owner, reviewer, documents
 
 
 def create_app(test_config=None):
@@ -21,7 +21,7 @@ def create_app(test_config=None):
         app.config["SECRET_KEY"] = key.read_text().strip()
     # shortcut: HTTP cookies are for localhost only; enable HTTPS/Secure before deployment.
     db.init_app(app)
-    for module in (auth, customer, owner, reviewer):
+    for module in (auth, customer, owner, reviewer, documents):
         app.register_blueprint(module.bp)
 
     @app.before_request
