@@ -52,3 +52,7 @@ The local Git repository has no remote. One team member creates the shared GitHu
 ## References and assistance
 
 Framework reference: [Flask tutorial](https://flask.palletsprojects.com/en/stable/tutorial/). Project requirements come from the teacher's supplied assignment. The starter and planning drafts were prepared with AI assistance; each member should review and understand their code, and follow the course's disclosure rules.
+
+## Owner setup after database initialization
+
+Run `python -m flask --app app owner seed-scoring` once to add the four classroom destinations. Repeating it preserves edited weights. Log in as Owner and open Scoring settings; the dashboard shows submitted applications and simulated payment controls. The customer and reviewer workflows are separate pending work.

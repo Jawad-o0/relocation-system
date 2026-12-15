@@ -1,0 +1,34 @@
+{# Include from the Owner dashboard: {% include "owner/_payment_table.html" %}
+   The dashboard view must pass applications=owner_applications(get_db()). #}
+<h2>Applications and payment</h2>
+<p><small>Payment confirmation is simulated — no card is processed.</small></p>
+{% if applications %}
+<table>
+  <thead>
+    <tr><th>ID</th><th>Customer</th><th>Status</th><th>Payment</th><th>Reference</th><th>Confirmed at</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td>{{ a["id"] }}</td>
+      <td>{{ a["full_name"] }}</td>
+      <td>{{ a["status"] }}</td>
+      <td>{{ a["payment_status"] }}</td>
+      <td>{{ a["payment_reference"] or "—" }}</td>
+      <td>{{ a["payment_confirmed_at"] or "—" }}</td>
+      <td>
+        {% if a["status"] == "Submitted" and a["payment_status"] == "Pending" %}
+        <form method="post" action="{{ url_for('owner.confirm_payment', application_id=a['id']) }}">
+          <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
+          <input type="text" name="payment_reference" placeholder="DEMO-{{ '%03d' % a['id'] }}" required maxlength="40">
+          <button type="submit">Confirm payment</button>
+        </form>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No submitted applications yet.</p>
+{% endif %}

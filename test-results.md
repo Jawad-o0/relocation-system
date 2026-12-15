@@ -24,3 +24,14 @@ These tests cover only the starter. There has been no manual browser or Windows 
 ## Record future checks here
 
 Requirement ID | commit | steps | expected | actual | Pass/Fail | evidence | retest result.
+
+## PR #1 Owner integration verification — 15 December 2026
+
+Tested the resolved Owner branch against main's Flask application and SQLite schema, using temporary databases and the Flask test client (Python 3.12). Commands:
+
+- `python -m unittest -v`: 11 passed (8 foundation, 3 Owner integration).
+- `python -m unittest discover -s tests -v`: 12 passed (Owner validation and worked examples).
+
+New integration coverage: dashboard/payment form rendering, CSRF fields and rejection of missing tokens, Customer/Reviewer denial, payment reference/actor/time persistence, duplicate confirmation preserving the original reference, rejection of Draft payment, valid/invalid weight saves, empty configuration rejection and idempotent destination seeding.
+
+The initial integration run exposed a syntax error introduced during conflict cleanup and a minimum-destination check placed too low in the validation helper. Both were corrected; both suites then passed. No full browser or end-to-end assessment test was performed. Customer and Reviewer workflows remain outside this verification. Bashar's 38 acceptance scenarios in docs/test-results.md remain Not Run.
