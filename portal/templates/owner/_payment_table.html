@@ -19,7 +19,7 @@
       <td>
         {% if a["status"] == "Submitted" and a["payment_status"] == "Pending" %}
         <form method="post" action="{{ url_for('owner.confirm_payment', application_id=a['id']) }}">
-          {# CONFIRM: add the hidden csrf input copied exactly from templates/login.html #}
+          <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
           <input type="text" name="payment_reference" placeholder="DEMO-{{ '%03d' % a['id'] }}" required maxlength="40">
           <button type="submit">Confirm payment</button>
         </form>

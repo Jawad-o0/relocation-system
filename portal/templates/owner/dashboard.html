@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Business Owner dashboard</h1>
+<p>Total applications: {{ counts['total'] }}</p><p>Completed assessments: {{ counts['completed'] or 0 }}</p>
+<p>In process: {{ counts['in_process'] or 0 }}</p>
+<p><a href="{{ url_for('owner.scoring') }}">Scoring settings</a></p>
+{% include "owner/_payment_table.html" %}
+{% endblock %}

@@ -42,3 +42,36 @@ Target dates are **TBD — the team must agree them** (none are assumed). Eviden
 
 ## AI assistance record
 AI (Claude) drafted `portal/owner.py`, `portal/owner_rules.py`, the Owner templates, the worked examples and this file. **Checked:** 12 unit tests for validation and for the hand-calculated examples pass (run 15 Dec 2026; Python 3.12, standalone, not the real starter); templates render in a stand-alone Jinja test; the two files compile. **Not checked:** routes against the real database, CSRF, role guard, scoring.py comparison.
+
+## Integration update
+
+PR #1 now includes the current main branch and preserves the starter task history below. Owner routes use the real `require_role` guard, namespaced dashboard endpoint and CSRF field. Payment table and flash messages are connected. Run `owner seed-scoring` to populate missing demo rules without overwriting settings. The original CONFIRM blockers above are resolved for this integration; teacher agreement and the complete customer/reviewer flow remain pending. Route test evidence will be recorded in test-results.md. These changes are pending PR merge, not already in main.
+
+### Previous starter task record (historical)
+
+# Tasks
+
+Owner: Muhammad Ahmed Siddiqui. Target: tonight, 15 December 2026. Estimate is six working hours from the team's start; no completion guarantee.
+
+| Task | Owner | Depends on | State | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| Scope and contracts | All; Absar records | Assignment | Draft ready | Read specs.md; confirm simulations with teacher |
+| Local project/auth/schema | Jawad | Stack choice | Starter done | Source and 8 passing foundation tests |
+| Shared remote repo | Jawad | Hosting account | Not started | Create GitHub/Bitbucket repo and invite team |
+| Classroom scoring function | Jawad | Example weights | Done | test_worked_example_and_tie |
+| Customer application/files | Absar + Jawad | Schema and fields | Not started | Two separate applications, private files |
+| Owner payment/settings | Muhammad + Jawad | Submitted application | Not started | Store reference and valid weights |
+| Review/research/report | Bashar + Jawad | Payment + settings + files | Not started | Draft hidden; approve/release atomically |
+| Full integration and access checks | All; Jawad coordinates | All role flows | Not started | Complete demo plus rejected direct requests |
+| SRS | Absar; all contribute | Agreed specs | Not started | Separate Word SRS with BRD/FRD/AC |
+| Final tests/release | Bashar; all contribute | Working journey | Not started | Actual results and checklist |
+
+## Handoff order
+
+Agree fields → customer submission → Owner payment/settings → reviewer score/release → customer report. Work on templates in parallel. Share branch, changed files, application ID, test steps and known issues.
+
+## Short work window
+
+20 min agreement/setup; 100 min parallel construction; 90 min connecting the flow; 60 min tests/fixes; 90 min documentation/demo/buffer. Drop optional work first, not required features or access checks.
+
+Verification result: 23 automated tests passed on the resolved Owner branch (11 foundation/integration and 12 Owner-rule tests). T-09, T-11 and T-12 are now implemented and tested in PR #1, pending merge. T-10 has a tested `owner seed-scoring` command; run it against each local demo database. T-13 Owner in-process counts now include Submitted and Under review, excluding Draft. End-to-end handoff T-16 still requires customer and reviewer integration.

@@ -1,11 +1,10 @@
-{# CONFIRM with Jawad: base.html block name ("content") and flash rendering. #}
 {% extends "base.html" %}
 {% block content %}
 <h1>Scoring settings</h1>
 <p>Classroom demonstration — not an eligibility decision. Each row needs whole numbers from 0 to 100 that add up to 100.</p>
 
 <form method="post" novalidate>
-  {# CONFIRM: replace this comment with the hidden csrf input copied exactly from templates/login.html #}
+  <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
   <table>
     <thead>
       <tr><th>Destination</th><th>Education</th><th>Experience</th><th>Language</th></tr>

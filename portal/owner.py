@@ -1,29 +1,14 @@
-"""Owner routes (Muhammad): scoring settings and simulated payment confirmation.
-
-ASSUMPTIONS - the starter code was not available when this was written.
-Jawad must confirm each line marked CONFIRM before merging:
-  * get_db() returns a sqlite3 connection with row_factory = sqlite3.Row
-  * a role guard exists; role value for the Owner is "owner"
-  * g.user holds the signed-in user (needs ["id"])
-  * scoring_rules columns: id, destination, education_weight,
-    experience_weight, language_weight
-  * applications columns: id, full_name, status, payment_status,
-    payment_reference, payment_confirmed_by, payment_confirmed_at
-    with status in (Draft, Submitted, Under review, Released) and
-    payment_status in (Pending, Confirmed)
-If the starter already has portal/owner.py with the dashboard route, MERGE these
-routes into that file's existing blueprint instead of replacing the file.
-"""
+"""Owner scoring settings and simulated payment confirmation."""
 from datetime import datetime, timezone
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from .db import get_db                      # CONFIRM
-from .auth import role_required             # CONFIRM name and signature
+from .db import get_db
+from .auth import require_role
 from . import owner_rules
 
-bp = Blueprint("owner", __name__, url_prefix="/owner")   # CONFIRM (reuse existing bp if present)
-OWNER_DASHBOARD_ENDPOINT = "dashboard"      # CONFIRM endpoint name of the Owner dashboard
+bp = Blueprint("owner", __name__, url_prefix="/owner")
+OWNER_DASHBOARD_ENDPOINT = "owner.dashboard"
 
 
 def load_rules(db):
@@ -42,7 +27,7 @@ def owner_applications(db):
 
 
 @bp.route("/scoring", methods=("GET", "POST"))
-@role_required("owner")                     # CONFIRM
+@require_role("owner")
 def scoring():
     db = get_db()
     rules = load_rules(db)
@@ -52,6 +37,8 @@ def scoring():
     if request.method == "POST":
         # Rule IDs come from the database, never from the browser.
         clean, errors = owner_rules.validate_weights([r["id"] for r in rules], request.form)
+        if len(rules) < 3:
+            errors["form"] = "Run seed-scoring to configure at least three destinations before saving."
         if errors:
             submitted = request.form
             flash("Settings were NOT saved. Fix the marked fields.", "error")
@@ -73,7 +60,7 @@ def scoring():
 
 
 @bp.post("/applications/<int:application_id>/payment")
-@role_required("owner")                     # CONFIRM
+@require_role("owner")
 def confirm_payment(application_id):
     reference, error = owner_rules.validate_payment_reference(request.form.get("payment_reference"))
     if error:
@@ -107,3 +94,26 @@ def confirm_payment(application_id):
     else:
         flash("Payment could not be confirmed (state changed). Refresh and check.", "error")
     return redirect(url_for(OWNER_DASHBOARD_ENDPOINT))
+
+
+@bp.get("/")
+@require_role("owner")
+def dashboard():
+    db = get_db()
+    counts = db.execute("SELECT COUNT(*) AS total, SUM(status='Released') AS completed, SUM(status IN ('Submitted','Under review')) AS in_process FROM applications").fetchone()
+    return render_template("owner/dashboard.html", counts=counts, applications=owner_applications(db))
+
+
+@bp.cli.command("seed-scoring")
+def seed_scoring():
+    """Add missing classroom destinations without overwriting Owner settings."""
+    import click
+    db = get_db()
+    with db:
+        for destination, education, experience, language in [
+            ("Canada", 40, 30, 30), ("Australia", 30, 40, 30),
+            ("Germany", 40, 40, 20), ("New Zealand", 30, 30, 40),
+        ]:
+            db.execute("INSERT INTO scoring_rules (destination,pathway,education_weight,experience_weight,language_weight) VALUES (?,?,?,?,?) ON CONFLICT(destination) DO NOTHING",
+                       (destination, "Skilled-work pathway (demo)", education, experience, language))
+    click.echo("Classroom destinations ready; existing weights preserved.")
