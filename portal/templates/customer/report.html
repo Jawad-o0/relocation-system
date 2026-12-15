@@ -9,8 +9,10 @@
 <p>
   <strong>Application ID:</strong> #{{ app_data['id'] }}<br />
   <strong>Customer Name:</strong> {{ app_data['full_name'] }}<br />
-  <strong>Approved At:</strong> {{ assessment['approved_at'] if assessment else
-  'N/A' }}
+  <strong>Reviewer:</strong> {{ assessment['reviewer_email'] if assessment and
+  assessment['reviewer_email'] else 'Assigned Reviewer' }}<br />
+  <strong>Approval Time:</strong> {{ assessment['approved_at'] if assessment and
+  assessment['approved_at'] else 'N/A' }}
 </p>
 
 <h2>Top 3 Recommended Destinations</h2>
@@ -26,11 +28,11 @@
     </tr>
   </thead>
   <tbody>
-    {% for rec in recommendations %}
+    {% for rec in recommendations[:3] %}
     <tr>
       <td>{{ loop.index }}</td>
       <td>{{ rec.get('destination', '') }}</td>
-      <td>{{ rec.get('pathway', 'Skilled-work pathway (demo)') }}</td>
+      <td>{{ rec.get('pathway', '') }}</td>
       <td>{{ rec.get('score', '') }}</td>
       <td>{{ rec.get('reason', '') }}</td>
     </tr>
@@ -40,7 +42,7 @@
 {% else %}
 <p>No recommendation details found.</p>
 {% endif %} {% if assessment %}
-<h3>Reviewer Notes &amp; Research Sources</h3>
-<p><strong>Validation Notes:</strong> {{ assessment['validation_notes'] }}</p>
+<h3>Research &amp; Assessment Notes</h3>
 <p><strong>Research Notes:</strong> {{ assessment['research_notes'] }}</p>
+<p><strong>Validation Notes:</strong> {{ assessment['validation_notes'] }}</p>
 {% endif %} {% endblock %}
