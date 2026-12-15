@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Business Owner dashboard</h1>
+<p>Total applications: {{ counts['total'] }}</p><p>Completed assessments: {{ counts['completed'] or 0 }}</p>
+<p>In process: {{ counts['total'] - (counts['completed'] or 0) }}</p>
+<p>The assessment workflow is being added. There are no sample assessments yet.</p>
+{% endblock %}
