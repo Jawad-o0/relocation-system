@@ -1,0 +1,16 @@
+{# Include in the Reviewer dashboard: {% include "reviewer/queue.html" %}
+   The dashboard route must pass queue=review_queue() (from portal/reviewer.py). #}
+<h2>Review queue</h2>
+{% if queue %}
+<table>
+  <tr><th>ID</th><th>Customer</th><th>Status</th><th>Payment</th><th></th></tr>
+  {% for a in queue %}
+  <tr>
+    <td>{{ a.id }}</td><td>{{ a.full_name }}</td><td>{{ a.status }}</td><td>{{ a.payment_status }}</td>
+    <td><a href="{{ url_for('reviewer.review', app_id=a.id) }}">{{ 'Review' if a.status == 'Submitted' else 'Continue' }}</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No paid applications are waiting for review.</p>
+{% endif %}
