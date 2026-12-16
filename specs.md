@@ -1,6 +1,6 @@
 # Specifications
 
-Owner: Absar Ahmed Khan. Draft baseline for the SRS; planned requirements do not imply implemented features.
+Owner: Absar Ahmed Khan. Updated 16 December 2026. Requirements baseline for docs/SRS.docx; test-results.md records verification separately.
 
 ## 2 Inputs and workflow
 
@@ -56,9 +56,9 @@ For education 4, experience 3 and language 5: New Zealand = 82.0, Canada = 80.0,
 
 ### Research and recommendation notes
 
-Bashar records the title, URL and access date of permitted sources, with a short relevant note. Use teacher-approved material or official destination sources. Do not copy unverified eligibility claims into the report. Agree this small source list before the demo; source selection and destination research have not been completed in this starter.
+Bashar records the title, URL and access date of permitted sources, with a short relevant note. Use teacher-approved material or official destination sources. Do not copy unverified eligibility claims into the report. Official background sources for all four destinations are recorded in docs/research-sources.md, accessed 16 December 2026. Team review and course permission remain to be confirmed. Application #1 was a calculation/workflow test and did not use these sources.
 
-Jawad has added and tested the scoring function. Muhammad still needs to build the configuration form and save the four rules. Bashar still needs to connect the function to the assessment screen, explain the results and save the report snapshot.
+The scoring function, Owner configuration form and Reviewer assessment/report snapshot are implemented. Jawad demonstrated the expected top three through the browser. The sample ratings 4/3/5 were entered to test the formula, not to establish evidence-based ratings for the sample customer.
 
 ## 6 Acceptance checks and submission
 
@@ -83,6 +83,6 @@ Bashar records: requirement ID, commit/version, steps, expected result, actual r
 
 SRS: Absar coordinates BRD, FRD, assumptions, scope, quality requirements and acceptance criteria. All members supply their feature details. Repository: intent.md and specs.md (Absar), design.md (Jawad), tasks.md (Muhammad), test-results.md and release-checklist.md (Bashar). Include source code, requirements.txt and README.md.
 
-Use a branch per person: jawad-backend, absar-customer, ahmed-owner and bashar-reviewer. Merge working changes frequently with Jawad coordinating. Do not commit .venv, the database, session key, uploads or passwords. Create the shared GitHub/Bitbucket repository and invite teammates; this local starter has not been published.
+Use a branch per person: jawad-backend, absar-customer, ahmed-owner and bashar-reviewer. Merge working changes frequently with Jawad coordinating. Do not commit .venv, the database, session key, uploads or passwords. The shared GitHub repository is https://github.com/Jawad-o0/relocation-system. Confirm teacher access before submission.
 
 Demo order: Customer submits → Owner confirms payment and shows weights → Reviewer checks, scores and releases → Customer opens the three recommendations. Show a second application and one blocked unauthorized action.

@@ -1,47 +1,6 @@
-{% extends 'base.html' %} {% block content %}
-<h1>Relocation Assessment Report</h1>
-<p>
-  <a href="{{ url_for('customer.dashboard') }}">&larr; Back to Dashboard</a>
-</p>
-
-<p><strong>Classroom demonstration — not an eligibility decision.</strong></p>
-
-<p>
-  <strong>Application ID:</strong> #{{ app_data['id'] }}<br />
-  <strong>Customer Name:</strong> {{ app_data['full_name'] }}<br />
-  <strong>Reviewer:</strong> {{ assessment['reviewer_email'] if assessment else 'N/A' }}<br />
-  <strong>Approved At:</strong> {{ assessment['approved_at'] if assessment else
-  'N/A' }}
-</p>
-
-<h2>Top 3 Recommended Destinations</h2>
-{% if recommendations %}
-<table>
-  <thead>
-    <tr>
-      <th>Rank</th>
-      <th>Destination</th>
-      <th>Pathway</th>
-      <th>Score</th>
-      <th>Reason</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for rec in recommendations %}
-    <tr>
-      <td>{{ loop.index }}</td>
-      <td>{{ rec.get('destination', '') }}</td>
-      <td>{{ rec.get('pathway', 'Skilled-work pathway (demo)') }}</td>
-      <td>{{ rec.get('score', '') }}</td>
-      <td>{{ rec.get('reason', '') }}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-{% else %}
-<p>No recommendation details found.</p>
-{% endif %} {% if assessment %}
-<h3>Reviewer Notes &amp; Research Sources</h3>
-<p><strong>Validation Notes:</strong> {{ assessment['validation_notes'] }}</p>
-<p><strong>Research Notes:</strong> {{ assessment['research_notes'] }}</p>
-{% endif %} {% endblock %}
+{% extends 'base.html' %}{% block content %}
+<p class="back-link"><a href="{{ url_for('customer.dashboard') }}">← Back to Dashboard</a></p>
+<article class="report"><header class="report-heading"><p class="eyebrow">YOUR ASSESSMENT RESULTS</p><h1>Relocation Assessment Report</h1><p class="notice">Classroom demonstration — not an eligibility decision.</p><dl class="report-meta"><div><dt>Application ID</dt><dd>#{{ app_data['id'] }}</dd></div><div><dt>Customer Name</dt><dd>{{ app_data['full_name'] }}</dd></div><div><dt>Reviewer</dt><dd>{{ assessment['reviewer_email'] if assessment else 'N/A' }}</dd></div><div><dt>Approved At (UTC)</dt><dd>{{ assessment['approved_at'] if assessment else 'N/A' }}</dd></div></dl></header>
+<section class="report-section"><h2>Top 3 Recommended Destinations</h2><p class="muted">Ranked using the saved classroom scoring settings.</p>{% for rec in recommendations %}<div class="destination"><span class="rank">{{ '%02d' % loop.index }}</span><div><h3>{{ rec.get('destination', '') }}</h3><p class="muted">{{ rec.get('pathway', 'Skilled-work pathway (demo)') }}</p><p class="preserve-lines">{{ rec.get('reason', '') }}</p></div><div class="score"><strong>{{ rec.get('score', '') }}</strong><span>out of 100</span></div></div>{% else %}<p>No recommendation details found.</p>{% endfor %}</section>
+{% if assessment %}<section class="report-section"><h2>Reviewer Notes &amp; Research Sources</h2><h3>Validation Notes</h3><p class="preserve-lines">{{ assessment['validation_notes'] }}</p><h3>Research Notes</h3><p class="preserve-lines">{{ assessment['research_notes'] }}</p></section>{% endif %}</article>
+{% endblock %}

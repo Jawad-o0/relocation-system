@@ -1,6 +1,6 @@
 # Intent
 
-Owner: Absar Ahmed Khan. Initial draft; update if the team or teacher changes the scope.
+Owner: Absar Ahmed Khan. Updated 16 December 2026. Current scope; update if the team or teacher changes it.
 
 ## 1 Tonight’s project base
 
@@ -22,7 +22,7 @@ Use Python, Flask, SQLite and plain HTML/CSS templates in one project. Pages sub
 
 - Keep: email/password login, fixed roles, three dashboards, multiple applications, profile and document submission, payment confirmation, scoring settings, reviewer assessment and report release.
 
-- Leave out: AI drafting, online card payments, email verification/reset, notifications, chat, charts, PDF report export, application filing and public deployment. Display the report as a simple web page.
+- Leave out: AI drafting, online card payments, email verification/reset, notifications, chat, charts, PDF report export and application filing. Display the report as a simple web page. Online demonstration hosting is now planned separately; it is not yet available.
 
 ### Assumptions to confirm immediately
 

@@ -1,8 +1,5 @@
 {% extends 'base.html' %}{% block content %}
-<h1>Reviewer dashboard</h1>
-<p>Submitted applications: {{ counts['total'] }}. Released assessments: {{ counts['completed'] or 0 }}.</p>
-<h2>Paid applications waiting for review</h2>
-{% if queue %}<table><tr><th>ID</th><th>Customer</th><th>Status</th><th>Action</th></tr>
-{% for application in queue %}<tr><td>{{ application['id'] }}</td><td>{{ application['full_name'] }}</td><td>{{ application['status'] }}</td><td><a href="{{ url_for('reviewer.review', app_id=application['id']) }}">Review</a></td></tr>{% endfor %}</table>
-{% else %}<p>No paid applications are waiting for review.</p>{% endif %}
+<div class="page-heading"><div><p class="eyebrow">REVIEWER WORKSPACE</p><h1>Reviewer dashboard</h1><p class="muted">Check the evidence, prepare recommendations and release approved reports.</p></div></div>
+<div class="stats"><div><span>Submitted applications</span><strong>{{ counts['total'] }}</strong><small>All stages after submission</small></div><div><span>Waiting for review</span><strong>{{ queue|length }}</strong><small>Payment confirmed</small></div><div><span>Released assessments</span><strong>{{ counts['completed'] or 0 }}</strong></div></div>
+<section class="panel"><div class="section-heading"><h2>Paid applications waiting for review</h2></div>{% if queue %}<div class="table-scroll" role="region" aria-label="Review queue" tabindex="0"><table><thead><tr><th>ID</th><th>Customer</th><th>Status</th><th>Action</th></tr></thead><tbody>{% for application in queue %}<tr><td class="record-id">#{{ application['id'] }}</td><td class="name-cell">{{ application['full_name'] }}</td><td><span class="badge {{ application['status']|lower|replace(' ', '-') }}">{{ application['status'] }}</span></td><td><a href="{{ url_for('reviewer.review', app_id=application['id']) }}">Review →</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>You’re up to date.</h3><p>No paid applications are waiting for review. New applications appear here after payment confirmation.</p></div>{% endif %}</section>
 {% endblock %}

@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Scoring settings</h1>
+<p class="eyebrow">ASSESSMENT CONFIGURATION</p><h1>Scoring settings</h1>
 <p>Classroom demonstration — not an eligibility decision. Each row needs whole numbers from 0 to 100 that add up to 100.</p>
 
-<form method="post" novalidate>
+<section class="panel form-panel"><h2>Destination weights</h2><p class="muted">Set how much each criterion contributes to a score out of 100.</p><form method="post" novalidate>
   <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
-  <table>
+  <p class="table-hint">Scroll across to see all three weights.</p><div class="table-scroll" role="region" aria-label="Scoring weights" tabindex="0"><table class="scoring-table">
     <thead>
       <tr><th>Destination</th><th>Education</th><th>Experience</th><th>Language</th></tr>
     </thead>
@@ -27,8 +27,8 @@
       {% endif %}
     {% endfor %}
     </tbody>
-  </table>
+  </table></div>
   {% if errors.get('form') %}<div class="error">{{ errors['form'] }}</div>{% endif %}
   <button type="submit">Save settings</button>
-</form>
+</form></section>
 {% endblock %}

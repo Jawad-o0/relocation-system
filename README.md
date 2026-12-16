@@ -4,7 +4,7 @@ Small local classroom project for Jawad Ali, Absar Ahmed Khan, Muhammad Ahmed Si
 
 ## Current state
 
-Implemented: authentication, customer applications/uploads, Owner payment/settings, protected documents, reviewer assessment and report release. The complete journey passes automated Flask-client tests; 31 tests pass in total. Manual browser review, final SRS and submission sign-off remain pending.
+Implemented: authentication, customer applications/uploads, Owner payment/settings, protected documents, reviewer assessment and report release. The complete journey passes automated Flask-client tests; 31 tests pass in total. Jawad completed the main browser journey on 16 December 2026, including Reviewer release and Customer report viewing. The SRS is in [docs/SRS.docx](docs/SRS.docx). Remaining checks and submission work are listed in [release-checklist.md](release-checklist.md).
 
 ## Run locally
 
@@ -43,7 +43,7 @@ Each role module is a Flask blueprint (a group of routes). HTML forms post to th
 
 ## Limits
 
-Localhost demonstration only. No public deployment, real payments, real immigration decisions or AI feature. Teacher acceptance of payment/scoring simulations is pending. Locked submissions replace the earlier editable workflow for tonight. These features are implemented; manual acceptance review remains pending. No final SRS exists yet.
+Currently runs locally. Free online hosting is planned but has not been configured or tested. Real payments, real immigration decisions and AI drafting are not implemented. Teacher acceptance of payment/scoring simulations has not been recorded. Submitted applications and released reports are locked. The main browser journey passed; the remaining manual checks are listed in test-results.md.
 
 Keep database, uploads, virtual environment and session key out of Git. Use fictional evidence. Configure HTTPS, rate limiting and other deployment controls before considering public hosting.
 
@@ -57,7 +57,7 @@ Framework reference: [Flask tutorial](https://flask.palletsprojects.com/en/stabl
 
 ## Owner setup after database initialization
 
-Run `python -m flask --app app owner seed-scoring` once to add the four classroom destinations. Repeating it preserves edited weights. Log in as Owner and open Scoring settings; the dashboard shows submitted applications and simulated payment controls. The customer and reviewer workflows are separate pending work.
+Run `python -m flask --app app owner seed-scoring` once to add the four classroom destinations. Repeating it preserves edited weights. Log in as Owner and open Scoring settings; the dashboard shows submitted applications and simulated payment controls. Customer submission, reviewer assessment and report release are integrated.
 
 ## Reviewer workflow
 

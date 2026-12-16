@@ -1,3 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relocation Assessment Portal</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
-<body><header><strong>Relocation Assessment Portal</strong>{% if g.user %}<span>{{ g.user['email'] }}</span><form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf" value="{{ session['csrf'] }}"><button>Log out</button></form>{% endif %}</header><main>{% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</main></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Relocation Assessment Portal{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>Relocation<span class="brand-subtitle">ASSESSMENT PORTAL</span></span></a>
+{% if g.user %}
+<nav aria-label="Main navigation"><a {% if request.endpoint != 'owner.scoring' %}aria-current="page"{% endif %} href="{{ url_for(g.user['role'] ~ '.dashboard') }}">{{ 'Review queue' if g.user['role'] == 'reviewer' else 'Overview' }}</a>{% if g.user['role'] == 'owner' %}<a {% if request.endpoint == 'owner.scoring' %}aria-current="page"{% endif %} href="{{ url_for('owner.scoring') }}">Scoring settings</a>{% endif %}</nav>
+<div class="account"><span class="account-role">{{ 'Business Owner' if g.user['role'] == 'owner' else g.user['role']|capitalize }}</span><span class="account-email">{{ g.user['email'] }}</span></div>
+<form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf" value="{{ session['csrf'] }}"><button class="button-quiet">Log out</button></form>
+{% else %}<span class="header-note">A clearer view of your next step.</span>{% endif %}
+</div></header>
+<main id="main" tabindex="-1" class="{{ 'auth-main' if not g.user else '' }}">{% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</main>
+<footer class="site-footer"><span>Relocation Assessment Portal</span><span>University project · Classroom demonstration</span></footer>
+</body></html>

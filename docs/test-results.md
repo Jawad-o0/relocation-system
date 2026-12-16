@@ -3,7 +3,7 @@
 Project: Relocation Assessment Portal (classroom prototype)
 Maintained by: Mohammad Bashar Khan (coordinates; each member supplies results for their own features)
 
-> **Status of this file:** every case below is **Not Run**. Nothing has been executed yet.
+> **Manual scenario plan:** individual rows below have not yet been signed off. The latest automated results and Jawad’s successful main browser walkthrough are recorded in [../test-results.md](../test-results.md). The Not Run labels here mean these individual planned cases have not been separately recorded; they do not mean the application has never been tested.
 > A case becomes Pass/Fail only after someone runs it and records the actual result, commit and evidence.
 > Expected results come from the agreed requirements (specs.md / SRS), not from current code behaviour.
 
@@ -15,7 +15,7 @@ Do not mark an unfinished feature as Pass. Screenshots support evidence but do n
 **Default environment (update if different):** Python 3.11+, Flask, SQLite, local run on `http://127.0.0.1:5001`.
 **Starting data (all fictional):** one Owner, one Reviewer (created with `flask --app app auth create-staff`), customers created via Sign up.
 
-## Summary
+## Individual scenario sign-off summary
 | Status | Count |
 |---|---|
 | Pass | 0 |

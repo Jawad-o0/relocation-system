@@ -8,7 +8,7 @@ A user has many applications. An application has many documents and at most one 
 
 ## Current implementation
 
-Auth uses Werkzeug password hashes and signed Flask sessions. CSRF tokens protect POST forms. Roles are loaded from the database, not from the browser. Public signup hardcodes customer. Staff accounts are created through the local CLI. The role dashboards read database counts. File access, ownership of applications and release checks are still to be implemented.
+Auth uses Werkzeug password hashes and signed Flask sessions. CSRF tokens protect POST forms. Roles are loaded from the database, not from the browser. Public signup hardcodes customer. Staff accounts are created through the local CLI. The role dashboards read database counts. Protected document access, customer ownership checks and release checks are implemented and covered by the automated workflow tests.
 
 ## 5 Shared files and connection rules
 
@@ -21,7 +21,7 @@ Keep one repository. Jawad owns shared changes in auth.py, db.py, schema.sql, sc
 | Bashar | portal/reviewer.py and templates/reviewer/. GET/POST /reviewer/applications/<id>; POST /reviewer/applications/<id>/release. Add the review queue to the Reviewer dashboard. |
 | Jawad | Shared helpers, authorization and integration. Add protected GET /documents/<id> and wire it into the app. Help each owner implement database operations and release checks. |
 
-Only login, signup, logout and the three dashboard routes exist in the starter. The routes above are the agreed development contract, not a list of completed features. Use Flask forms and redirects; a separate JSON API is unnecessary.
+The role modules are integrated. The table above records the original route contract; the exact implemented Reviewer save/release routes are listed below. Use Flask forms and redirects; a separate JSON API is unnecessary.
 
 ### Use the same names everywhere
 
@@ -45,3 +45,11 @@ Use the five existing tables: users, applications, documents, scoring_rules and 
 - POST /reviewer/applications/<app_id>/release: verify saved content and its page token, then approve and release atomically.
 
 SQLite BEGIN IMMEDIATE runs before reads in save/release. A SHA-256 fingerprint of the assessment and application state rejects stale page submissions; a rules fingerprint detects settings changes before draft saving. These are concurrency checks, not substitutes for role checks or CSRF. Reasons use deterministic destination-based field names, never rank positions. Final release validates saved scores against the saved rules. No schema migration is required.
+
+## Hosting status — 16 December 2026
+
+The app is still local. Online demonstration hosting is planned. The chosen host must preserve the SQLite database, session key and private uploaded PDFs. Deployment configuration and hosted checks remain pending; no live URL is available yet.
+
+## Interface styling
+
+The shared stylesheet uses warm neutral backgrounds, dark green actions, clear status labels and responsive forms. Templates retain ordinary HTML form submissions. Wide tables scroll on small screens; report sections stack vertically. Fonts and styling load locally without an external service.

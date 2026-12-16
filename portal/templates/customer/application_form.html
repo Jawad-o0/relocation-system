@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>{% if app_data and app_data['id'] %}Application #{{ app_data['id'] }}{% else %}New Relocation Application{% endif %}</h1>
+<p class="eyebrow">CUSTOMER APPLICATION</p><h1>{% if app_data and app_data['id'] %}Application #{{ app_data['id'] }}{% else %}New Relocation Application{% endif %}</h1>
 
 <p><a href="{{ url_for('customer.dashboard') }}">&larr; Back to Dashboard</a></p>
 
-{% if error %}<p style="color: red;"><strong>{{ error }}</strong></p>{% endif %}
-{% if msg %}<p style="color: blue;"><strong>{{ msg }}</strong></p>{% endif %}
+{% if error %}<p role="alert"><strong>{{ error }}</strong></p>{% endif %}
+{% if msg %}<p class="notice" role="status"><strong>{{ msg }}</strong></p>{% endif %}
 
 {% set is_locked = app_data and app_data['status'] and app_data['status'] != 'Draft' %}
 
@@ -20,7 +20,7 @@
 {% endif %}
 {% endif %}
 
-<form method="post" enctype="multipart/form-data">
+<section class="panel form-panel"><h2>Profile details</h2><p class="muted">{% if is_locked %}Your submitted information is read-only.{% else %}Save a draft while you gather your supporting evidence.{% endif %}</p><form method="post" enctype="multipart/form-data"><div class="form-grid">
   <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
 
   <p>
@@ -57,19 +57,20 @@
     </label>
   </p>
 
+  </div>
   {% if not is_locked %}
-  <p>
+  <p class="upload-field">
     <label>Upload Supporting Evidence (PDF only, max 5 MB):<br>
       <input type="file" name="document" accept=".pdf,application/pdf">
     </label>
   </p>
   <p><button type="submit">Save Draft</button></p>
   {% endif %}
-</form>
+</form></section>
 
-<h3>Uploaded Documents</h3>
+<section class="panel form-panel"><h2>Uploaded Documents</h2>
 {% if documents %}
-<ul>
+<ul class="document-list">
   {% for doc in documents %}
   <li><a href="{{ url_for('documents.view_document', doc_id=doc['id']) }}" target="_blank" rel="noopener">{{ doc['original_name'] }}</a></li>
   {% endfor %}
@@ -78,12 +79,13 @@
 <p>No PDF evidence uploaded yet.</p>
 {% endif %}
 
+</section>
 {% if app_data and app_data['id'] and not is_locked %}
-<hr>
+<section class="release-panel"><h2>Ready for assessment?</h2>
 <form action="{{ url_for('customer.submit_application', app_id=app_data['id']) }}" method="post">
   <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
   <p>Once submitted, your profile and documents become read-only.</p>
   <button type="submit">Submit Application</button>
-</form>
+</form></section>
 {% endif %}
 {% endblock %}
