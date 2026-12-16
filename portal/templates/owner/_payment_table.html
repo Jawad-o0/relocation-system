@@ -1,9 +1,9 @@
 {# Include from the Owner dashboard: {% include "owner/_payment_table.html" %}
    The dashboard view must pass applications=owner_applications(get_db()). #}
-<h2>Applications and payment</h2>
-<p><small>Payment confirmation is simulated — no card is processed.</small></p>
+<div class="section-heading"><h2>Applications and payment</h2></div>
+<p class="panel-caption"><small>Payment confirmation is simulated — no card is processed.</small></p>
 {% if applications %}
-<table>
+<div class="table-scroll" role="region" aria-label="Applications and payment" tabindex="0"><table>
   <thead>
     <tr><th>ID</th><th>Customer</th><th>Status</th><th>Payment</th><th>Reference</th><th>Confirmed at</th><th>Action</th></tr>
   </thead>
@@ -12,15 +12,15 @@
     <tr>
       <td>{{ a["id"] }}</td>
       <td>{{ a["full_name"] }}</td>
-      <td>{{ a["status"] }}</td>
-      <td>{{ a["payment_status"] }}</td>
+      <td><span class="badge {{ a['status']|lower|replace(' ' , '-') }}">{{ a["status"] }}</span></td>
+      <td><span class="badge {{ a['payment_status']|lower }}">{{ a["payment_status"] }}</span></td>
       <td>{{ a["payment_reference"] or "—" }}</td>
       <td>{{ a["payment_confirmed_at"] or "—" }}</td>
       <td>
         {% if a["status"] == "Submitted" and a["payment_status"] == "Pending" %}
-        <form method="post" action="{{ url_for('owner.confirm_payment', application_id=a['id']) }}">
+        <form class="payment-form" method="post" action="{{ url_for('owner.confirm_payment', application_id=a['id']) }}">
           <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
-          <input type="text" name="payment_reference" placeholder="DEMO-{{ '%03d' % a['id'] }}" required maxlength="40">
+          <input type="text" aria-label="Payment reference for application {{ a['id'] }}" name="payment_reference" placeholder="DEMO-{{ '%03d' % a['id'] }}" required maxlength="40">
           <button type="submit">Confirm payment</button>
         </form>
         {% else %}—{% endif %}
@@ -28,7 +28,7 @@
     </tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 {% else %}
-<p>No submitted applications yet.</p>
+<div class="empty-state"><h3>No submitted applications yet.</h3><p>Customer applications appear here after submission.</p></div>
 {% endif %}

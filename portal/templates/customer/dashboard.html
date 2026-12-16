@@ -1,63 +1,8 @@
-{% extends 'base.html' %} {% block content %}
-<h1>Customer Dashboard</h1>
-
-<p>
-  <strong>My applications:</strong> {{ counts['total'] }} |
-  <strong>Released reports:</strong> {{ counts['completed'] or 0 }} |
-  <strong>In process:</strong> {{ counts['total'] - (counts['completed'] or 0)
-  }}
-</p>
-
-<p>
-  <a href="{{ url_for('customer.new_application') }}"
-    >+ Start New Application</a
-  >
-</p>
-
-{% if applications %}
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Full Name</th>
-      <th>Status</th>
-      <th>Payment</th>
-      <th>Action</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for app in applications %}
-    <tr>
-      <td>#{{ app['id'] }}</td>
-      <td>{{ app['full_name'] or '(Untitled Draft)' }}</td>
-      <td>{{ app['status'] }}</td>
-      <td>
-        {{ app['payment_status'] }}{% if app['payment_reference'] %} ({{
-        app['payment_reference'] }}){% endif %}
-      </td>
-      <td>
-        {% if app['status'] == 'Draft' %}
-        <a href="{{ url_for('customer.edit_application', app_id=app['id']) }}"
-          >Continue / Edit</a
-        >
-        {% elif app['status'] == 'Released' %}
-        <a href="{{ url_for('customer.view_report', app_id=app['id']) }}"
-          >View Report</a
-        >
-        |
-        <a href="{{ url_for('customer.edit_application', app_id=app['id']) }}"
-          >View Details</a
-        >
-        {% else %}
-        <a href="{{ url_for('customer.edit_application', app_id=app['id']) }}"
-          >View Details</a
-        >
-        {% endif %}
-      </td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-{% else %}
-<p>You have not created any relocation applications yet.</p>
-{% endif %} {% endblock %}
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CUSTOMER WORKSPACE</p><h1>Your applications</h1><p class="muted">Track your progress, manage your details and read your reports.</p></div><a class="button" href="{{ url_for('customer.new_application') }}">+ Start new application</a></div>
+<div class="stats"><div><span>My applications</span><strong>{{ counts['total'] }}</strong></div><div><span>In process</span><strong>{{ counts['total'] - (counts['completed'] or 0) }}</strong><small>Includes saved drafts</small></div><div><span>Released reports</span><strong>{{ counts['completed'] or 0 }}</strong></div></div>
+<section class="panel"><div class="section-heading"><h2>Application history</h2><span class="muted">Your records, in one place</span></div>
+{% if applications %}<div class="table-scroll" role="region" aria-label="Your applications" tabindex="0"><table><thead><tr><th>ID</th><th>Full Name</th><th>Status</th><th>Payment</th><th>Action</th></tr></thead><tbody>
+{% for app in applications %}<tr><td class="record-id">#{{ app['id'] }}</td><td class="name-cell">{{ app['full_name'] or '(Untitled Draft)' }}</td><td><span class="badge {{ app['status']|lower|replace(' ', '-') }}">{{ app['status'] }}</span></td><td><span class="badge {{ app['payment_status']|lower }}">{{ app['payment_status'] }}</span>{% if app['payment_reference'] %}<small class="cell-note">{{ app['payment_reference'] }}</small>{% endif %}</td><td class="row-actions">{% if app['status'] == 'Draft' %}<a href="{{ url_for('customer.edit_application', app_id=app['id']) }}">Continue / Edit <span aria-hidden="true">→</span></a>{% elif app['status'] == 'Released' %}<a href="{{ url_for('customer.view_report', app_id=app['id']) }}">View Report →</a><a class="secondary-link" href="{{ url_for('customer.edit_application', app_id=app['id']) }}">View Details</a>{% else %}<a href="{{ url_for('customer.edit_application', app_id=app['id']) }}">View Details →</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty-state"><h3>Your first application starts here.</h3><p>You have not created any relocation applications yet. Add your profile and supporting evidence when you’re ready.</p><a href="{{ url_for('customer.new_application') }}">Start an application →</a></div>{% endif %}</section>
+{% endblock %}

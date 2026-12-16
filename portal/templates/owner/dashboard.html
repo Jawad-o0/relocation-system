@@ -1,7 +1,4 @@
 {% extends 'base.html' %}{% block content %}
-<h1>Business Owner dashboard</h1>
-<p>Total applications: {{ counts['total'] }}</p><p>Completed assessments: {{ counts['completed'] or 0 }}</p>
-<p>In process: {{ counts['in_process'] or 0 }}</p>
-<p><a href="{{ url_for('owner.scoring') }}">Scoring settings</a></p>
-{% include "owner/_payment_table.html" %}
-{% endblock %}
+<div class="page-heading"><div><p class="eyebrow">BUSINESS OWNER WORKSPACE</p><h1>Business Owner dashboard</h1><p class="muted">An overview of applications, assessments and payment confirmations.</p></div><a class="button button-secondary" href="{{ url_for('owner.scoring') }}">Scoring settings →</a></div>
+<div class="stats"><div><span>Total applications</span><strong>{{ counts['total'] }}</strong></div><div><span>In process</span><strong>{{ counts['in_process'] or 0 }}</strong><small>Submitted and under review</small></div><div><span>Completed assessments</span><strong>{{ counts['completed'] or 0 }}</strong></div></div>
+<section class="panel">{% include 'owner/_payment_table.html' %}</section>{% endblock %}

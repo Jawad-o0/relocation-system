@@ -1,9 +1,10 @@
 {% extends 'base.html' %}{% block content %}
-<h1>{{ 'Create customer account' if signup else 'Log in' }}</h1>
+<div class="auth-layout"><section class="auth-intro"><p class="eyebrow">YOUR NEXT CHAPTER</p><h1>A place to begin.<br>A path to explore.</h1><p>Keep your information, supporting documents and relocation assessment together in one place.</p><ol class="journey"><li><span>01</span><div><strong>Tell us about yourself</strong><p>Create an application and add your evidence.</p></div></li><li><span>02</span><div><strong>Let a reviewer assess it</strong><p>Your information is checked before release.</p></div></li><li><span>03</span><div><strong>Explore your recommendations</strong><p>Read your three destinations and the reasons behind them.</p></div></li></ol><p class="auth-disclaimer">Classroom demonstration — not an eligibility decision.</p></section>
+<section class="auth-card"><p class="eyebrow">{{ 'GET STARTED' if signup else 'WELCOME BACK' }}</p><h2>{{ 'Create customer account' if signup else 'Log in' }}</h2><p class="muted">{{ 'Start with your email and a password.' if signup else 'Access your applications and assessments.' }}</p>
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 <form method="post"><input type="hidden" name="csrf" value="{{ session['csrf'] }}">
-<label for="email">Email</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
-<label for="password">Password</label><input id="password" name="password" type="password" {{ 'minlength=8' if signup else '' }} maxlength="128" autocomplete="{{ 'new-password' if signup else 'current-password' }}" required>
-<button>{{ 'Sign up' if signup else 'Log in' }}</button></form>
-<p><a href="{{ url_for('auth.login' if signup else 'auth.signup') }}">{{ 'Already registered? Log in' if signup else 'Create customer account' }}</a></p>
+<label for="email">Email address</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+<label for="password">Password</label><input id="password" name="password" type="password" {{ 'minlength=8' if signup else '' }} maxlength="128" autocomplete="{{ 'new-password' if signup else 'current-password' }}" {% if signup %}aria-describedby="password-help"{% endif %} required>
+{% if signup %}<p id="password-help" class="field-help">Use at least 8 characters.</p>{% endif %}<button class="full-width">{{ 'Create account' if signup else 'Log in' }}</button></form>
+<p class="auth-switch">{{ 'Already registered?' if signup else 'New to the portal?' }} <a href="{{ url_for('auth.login' if signup else 'auth.signup') }}">{{ 'Log in' if signup else 'Create an account' }}</a></p></section></div>
 {% endblock %}

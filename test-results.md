@@ -1,5 +1,55 @@
 # Test results
 
+Maintainer: Mohammad Bashar Khan. Updated 16 December 2026.
+This is the main results record. The separate [manual test plan](docs/test-results.md) retains its individual scenarios; this summary does not mark every scenario passed.
+
+## Latest automated run
+
+Code version: `322c01d` (main, before this documentation update). macOS, project Python 3.12 virtual environment. Run by the coding assistant on 16 December 2026 using temporary test databases.
+
+| Command | Actual result |
+| --- | --- |
+| `python -m unittest -v` | 19 passed, 0 failures (3.196 seconds) |
+| `python -m unittest discover -s tests -v` | 12 passed, 0 failures (0.003 seconds) |
+| Total | **31 passed** |
+
+Coverage includes login/roles/CSRF, Owner payment/settings, scoring, protected documents, multiple applications and customer isolation, unpaid review rejection, draft saving, stale-page rejection, report release and locked reports. Test files: test_foundation.py, test_owner_integration.py, test_reviewer_workflow.py and tests/test_owner_rules.py.
+
+## Manual workflow — reported by Jawad
+
+Date: 16 December 2026. Environment: local browser at http://127.0.0.1:5001. Application #1. Evidence: page text and outcomes shared by Jawad in the project chat; no screenshots are stored in this repository. The exact running commit was not captured during the walkthrough.
+
+| Step | Expected | Actual result | Status |
+| --- | --- | --- | --- |
+| Customer saves and submits an application | Draft becomes Submitted; payment Pending | Dashboard and submission page showed these values | Pass |
+| Owner confirms simulated payment | Confirmation reference and time saved | Confirmed, reference demo-001 displayed | Pass |
+| Reviewer logs in and opens evidence | Paid application and PDF accessible | Assessment page opened and PDF loaded | Pass |
+| Reviewer saves sample ratings 4, 3, 5 | New Zealand 82, Canada 80, Australia 78 | All three results matched | Pass |
+| Reviewer saves reasons and releases | Approved report becomes visible to Customer | Customer report showed reasons, reviewer and approval time | Pass |
+| Customer views released report | Three recommendations and demonstration disclaimer | Report displayed all required information | Pass |
+
+The uploaded UML study PDF tested file handling only. It did not verify education, experience or language. Sample ratings were used for the scoring test; no migration research was consulted. Approval time displayed: `2026-12-16T05:27:14+00:00`.
+
+## Remaining checks
+
+- Manual creation of a second application and a blocked cross-customer request (automated coverage already passes).
+- Manual Owner scoring validation and dashboard counts after release.
+- Fresh checkout setup using README; Windows setup has not been tested.
+- Hosted workflow, persistence and access checks after deployment.
+- Team review of the completed official-source list, SRS and final submission. The source list was added after application #1 was released; it does not change that report’s research record.
+
+## Interface update — 16 December 2026
+
+Updated shared navigation, login/signup, role dashboards, application form, scoring settings, assessment and report layouts. Existing fields, CSRF tokens, authorization and scoring rules are retained.
+
+Both automated suites passed after the template changes: 19 + 12 tests, no failures. Thirteen rendered page states were checked at desktop (1440 px) and mobile (390 px) widths using fictional data in a temporary test database. No page-level horizontal overflow was detected; wide tables scroll within their own regions. Representative forms, dashboards and reports were visually inspected. These layout checks use rendered HTML snapshots, not a new manual walkthrough of the live application.
+
+## Earlier runs (historical)
+
+The entries below describe earlier stages, not the current implementation or remaining work.
+
+### Foundation record
+
 Owner: Mohammad Bashar Khan. Foundation run performed on 15 December 2026, macOS, Python 3.12, Flask 3.1.3.
 
 Command: `python -m unittest -v` from the project directory.

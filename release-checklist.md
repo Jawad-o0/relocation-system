@@ -1,23 +1,36 @@
 # Release checklist
 
-Owner: Mohammad Bashar Khan. Current decision: HOLD — only the foundation exists.
+Maintainer: Mohammad Bashar Khan. Updated 16 December 2026.
 
-- [x] Local starter and pinned dependencies prepared.
-- [x] Foundation authentication/role/scoring tests passed.
-- [ ] Team can run a fresh copy using README.
-- [ ] Teacher accepts simulation scope, or team implements the required alternative.
-- [ ] Customer forms and protected documents work; multiple applications stay separate.
-- [ ] Direct cross-customer access is rejected.
-- [ ] Payment/configuration actions are Owner-only; invalid inputs rejected.
-- [ ] Unpaid reviews and premature report access are blocked.
-- [ ] Reviewer notes, permitted sources and three recommendations saved.
-- [ ] Approve/release works; frozen evidence/report and scoring snapshot checked.
-- [ ] Dashboards match saved data.
-- [ ] Full workflow tests passed and actual evidence recorded.
-- [ ] SRS finished with BRD, FRD and acceptance criteria.
-- [ ] All six artifacts updated to match the final code.
-- [ ] No keys, passwords, personal evidence, database or virtual environment in Git.
-- [ ] Shared remote repository accessible to teacher; final commit recorded.
-- [ ] Demo rehearsed; known limits stated; previous working copy retained.
+**Current state:** the local main workflow works and 31 automated tests pass. Final submission sign-off is pending. Online hosting has not been completed.
 
-Do not mark application features complete based on the foundation tests. Record final reviewer/date/version here when ready.
+## Completed
+
+- [x] Login and fixed roles implemented.
+- [x] Customer applications, private uploads, Owner payment/settings and Reviewer report release integrated.
+- [x] Automated access, payment, scoring and report-locking checks pass; see test-results.md.
+- [x] Jawad completed the main browser journey through Customer report viewing.
+- [x] SRS with BRD, FRD and acceptance criteria is present at docs/SRS.docx.
+- [x] Six required root Markdown files are present and updated.
+- [x] README includes setup and staff-account creation commands.
+
+## Before final submission
+
+- [x] Official background sources for all four destinations recorded in docs/research-sources.md.
+- [ ] Bashar: review the listed sources and confirm course permission. Application #1 used no migration research; use a new application for a researched demonstration.
+- [ ] Absar: read the existing SRS, check it against the app and confirm the simulation assumptions with the teacher if required.
+- [ ] Absar and Bashar: manually demonstrate a second application and blocked access to another customer's data.
+- [ ] Muhammad: check Owner scoring validation and dashboard counts after report release; share results with Bashar.
+- [ ] Jawad and Muhammad: verify README setup from a fresh checkout.
+- [ ] All: check final files for secrets or personal data, confirm teacher repository access and review the demonstration.
+- [ ] Jawad: commit/push the final documents and record the final submitted commit.
+
+## Online demonstration (planned)
+
+- [ ] Configure hosting with persistent SQLite and private document storage.
+- [ ] Set deployment/session settings for HTTPS and verify access controls.
+- [ ] Run the hosted journey and confirm data survives a restart.
+- [ ] Add the working URL and update README/SRS deployment scope.
+
+Current code checked: `322c01d`. Final submission commit: not yet selected.
+No team sign-off or teacher approval is implied by this checklist.
