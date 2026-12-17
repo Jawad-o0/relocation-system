@@ -1,19 +1,34 @@
 # Test results
 
-Maintainer: Mohammad Bashar Khan. Updated 16 December 2026.
+Maintainer: Mohammad Bashar Khan. Updated 17 December 2026.
 This is the main results record. The separate [manual test plan](docs/test-results.md) retains its individual scenarios; this summary does not mark every scenario passed.
 
 ## Latest automated run
 
-Code version: `322c01d` (main, before this documentation update). macOS, project Python 3.12 virtual environment. Run by the coding assistant on 16 December 2026 using temporary test databases.
+Code version: `f7497b0` (before this documentation update). macOS, project Python 3.12 virtual environment. Rerun by the coding assistant on 17 December 2026 using temporary test databases.
 
 | Command | Actual result |
 | --- | --- |
-| `python -m unittest -v` | 19 passed, 0 failures (3.196 seconds) |
-| `python -m unittest discover -s tests -v` | 12 passed, 0 failures (0.003 seconds) |
+| `python -m unittest -v` | 19 passed, 0 failures (3.409 seconds) |
+| `python -m unittest discover -s tests -v` | 12 passed, 0 failures (0.001 seconds) |
 | Total | **31 passed** |
 
 Coverage includes login/roles/CSRF, Owner payment/settings, scoring, protected documents, multiple applications and customer isolation, unpaid review rejection, draft saving, stale-page rejection, report release and locked reports. Test files: test_foundation.py, test_owner_integration.py, test_reviewer_workflow.py and tests/test_owner_rules.py.
+
+## Hosted availability checks — 17 December 2026
+
+Live site: https://jawadxd.pythonanywhere.com/login. Hosting is complete. Checks below were performed by the coding assistant with ordinary unauthenticated HTTP requests; the deployed Git commit was not exposed by the site.
+
+| Check | Actual result | Status |
+| --- | --- | --- |
+| HTTP entry URL | Redirected to HTTPS and reached the login page | Pass |
+| HTTPS login and signup pages | Both returned HTTP 200 | Pass |
+| /static/style.css | Returned HTTP 200 with the portal stylesheet | Pass |
+| Session cookie attributes | Secure, HttpOnly and SameSite=Lax present | Pass |
+| Logged-out /customer/, /owner/ and /reviewer/ | Each redirected to login | Pass |
+| Logged-out /documents/1 | Redirected to login; no evidence returned | Pass |
+
+Jawad also supplied successful console output for a fresh PythonAnywhere clone, Python 3.12 virtual environment, requirements installation, database initialization, destination seeding and Owner/Reviewer account creation. This confirms setup steps, not an authenticated hosted assessment journey. No hosted data was changed during these public checks. Full logged-in workflow and data persistence after Web-tab reload remain unrecorded.
 
 ## Manual workflow — reported by Jawad
 
@@ -34,8 +49,8 @@ The uploaded UML study PDF tested file handling only. It did not verify educatio
 
 - Manual creation of a second application and a blocked cross-customer request (automated coverage already passes).
 - Manual Owner scoring validation and dashboard counts after release.
-- Fresh checkout setup using README; Windows setup has not been tested.
-- Hosted workflow, persistence and access checks after deployment.
+- Independent teammate setup check; Jawad’s fresh PythonAnywhere setup succeeded as reported in the chat. Windows setup has not been tested.
+- Complete authenticated hosted workflow, persistence across reload, and role/customer isolation checks. Public access checks are recorded below.
 - Team review of the completed official-source list, SRS and final submission. The source list was added after application #1 was released; it does not change that report’s research record.
 
 ## Interface update — 16 December 2026

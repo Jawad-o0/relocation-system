@@ -46,9 +46,9 @@ Use the five existing tables: users, applications, documents, scoring_rules and 
 
 SQLite BEGIN IMMEDIATE runs before reads in save/release. A SHA-256 fingerprint of the assessment and application state rejects stale page submissions; a rules fingerprint detects settings changes before draft saving. These are concurrency checks, not substitutes for role checks or CSRF. Reasons use deterministic destination-based field names, never rank positions. Final release validates saved scores against the saved rules. No schema migration is required.
 
-## Hosting status — 16 December 2026
+## Hosting status — 17 December 2026
 
-The app is still local. Online demonstration hosting is planned. The chosen host must preserve the SQLite database, session key and private uploaded PDFs. Deployment configuration and hosted checks remain pending; no live URL is available yet.
+The classroom demonstration is hosted at https://jawadxd.pythonanywhere.com/. PythonAnywhere loads app.py through WSGI, using the project virtual environment. SQLite, the session key and PDFs remain under the private instance directory; only portal/static is mapped publicly. The public login page and stylesheet were checked on 17 December 2026. Full hosted workflow and persistence-after-reload checks remain unrecorded. Deployment and update instructions are in docs/deployment.md.
 
 ## Interface styling
 

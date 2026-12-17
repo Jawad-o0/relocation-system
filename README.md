@@ -1,6 +1,16 @@
 # Relocation Assessment Portal
 
-Small local classroom project for Jawad Ali, Absar Ahmed Khan, Muhammad Ahmed Siddiqui and Mohammad Bashar Khan.
+Small classroom web application for Jawad Ali, Absar Ahmed Khan, Muhammad Ahmed Siddiqui and Mohammad Bashar Khan.
+
+## Live demonstration
+
+**Website:** https://jawadxd.pythonanywhere.com/
+
+Hosted on PythonAnywhere using Python 3.12, Flask and SQLite. Customer accounts are created through signup. Staff accounts are created with the CLI; share demonstration passwords privately, not in this repository. Use fictional profiles and evidence.
+
+On 17 December 2026 the public login page and stylesheet responded successfully and HTTP redirected to HTTPS. The complete hosted assessment journey and persistence across a server reload still need to be recorded. See [test-results.md](test-results.md).
+
+For deployment paths, updates and renewal, see [docs/deployment.md](docs/deployment.md).
 
 ## Current state
 
@@ -25,7 +35,7 @@ Choose `owner` for the first staff account and `reviewer` for the second. Supply
 
 Windows Command Prompt: use `py -m venv .venv` then `.venv\Scripts\activate.bat`; remaining commands start with `python`.
 
-On the prepared local copy the environment already exists; start with activation and init-db. Database creation is idempotent: it preserves existing records. This starter does not migrate future schema changes automatically. Coordinate those changes with Jawad.
+On the prepared local copy the environment already exists; start with activation and init-db. Database creation is idempotent: it preserves existing records. This app does not migrate future schema changes automatically. Coordinate those changes with Jawad.
 
 ```sh
 python -m unittest -v
@@ -43,13 +53,13 @@ Each role module is a Flask blueprint (a group of routes). HTML forms post to th
 
 ## Limits
 
-Currently runs locally. Free online hosting is planned but has not been configured or tested. Real payments, real immigration decisions and AI drafting are not implemented. Teacher acceptance of payment/scoring simulations has not been recorded. Submitted applications and released reports are locked. The main browser journey passed; the remaining manual checks are listed in test-results.md.
+Runs locally and as a PythonAnywhere classroom demonstration. Real payments, real immigration decisions and AI drafting are not implemented. Teacher acceptance of payment/scoring simulations has not been recorded. Submitted applications and released reports are locked. The main browser journey passed; the remaining manual checks are listed in test-results.md.
 
-Keep database, uploads, virtual environment and session key out of Git. Use fictional evidence. Configure HTTPS, rate limiting and other deployment controls before considering public hosting.
+Keep database, uploads, virtual environment and session key out of Git. Use fictional evidence. The hosted session must use HTTPS and Secure cookies. Login rate limiting, email verification and account recovery are not implemented; this remains a classroom prototype.
 
 ## Git handoff
 
-The shared repository is https://github.com/Jawad-o0/relocation-system. Push feature branches and review a pull request into main. Do not share the local `.venv` or `instance` folder. The supplied zip is a source-only copy.
+The shared repository is https://github.com/Jawad-o0/relocation-system. Push feature branches and review a pull request into main. Do not share the local `.venv` or `instance` folder. The repository is the source of truth for submission.
 
 ## References and assistance
 

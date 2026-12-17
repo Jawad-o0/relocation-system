@@ -6,3 +6,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Temporary Word/editor lock files
+~$*.docx
+.~*.docx
