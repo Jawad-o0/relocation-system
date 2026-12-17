@@ -1,6 +1,8 @@
 # Specifications
 
-Owner: Absar Ahmed Khan. Updated 16 December 2026. Requirements baseline for docs/SRS.docx; test-results.md records verification separately.
+Owner: Absar Ahmed Khan. Updated 17 December 2026. Requirements baseline for docs/SRS.docx; test-results.md records verification separately.
+
+The app supports local use and the hosted classroom demonstration at https://jawadxd.pythonanywhere.com/. Hosting does not change the role checks, simulation scope or acceptance criteria.
 
 ## 2 Inputs and workflow
 
